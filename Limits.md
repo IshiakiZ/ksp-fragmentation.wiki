@@ -20,6 +20,9 @@ What it does not do, or does only roughly. Nothing here is hidden from the other
   skin (so a torn tank lies and slides as a lump with its underside gone, not as the tube it was, and a hollow
   shell is solid to the ground), and its mass goes down with its skin; its strength in later blows is worked out
   from what was done to it before, not from its new shape.
+* **A torn tank's inside is its wall's** (since 0.3.0): the ring frames and ribs are painted on the inside of the wall,
+  with no depth of their own, and there are no domed bulkheads at a tank's ends or between its two propellants.
+  Seen in the game on 2026-10-18: an FL-T400 blown open on the pad, looked at from 3 m in Photo Studio.
 * **Every part of a kind tears along the same lines**: the panels are cut once for each kind of part, so two
   FL-T800s hurt the same way look alike (they are seldom hurt the same way).
 * **A torn part stops moving its own pieces**: what the game moves inside a part (an engine's gimbal, a panel
@@ -69,9 +72,11 @@ What it does not do, or does only roughly. Nothing here is hidden from the other
 
 ## Kept short
 
-* **Pieces, bits and marks are not kept**: they go when the flight is left, saved or loaded, and pieces in
-  high time warp and when they are more than 2.4 km from the craft being flown. A torn part stays torn while
-  the flight lasts; saved and loaded, it is whole again (the game keeps no such thing).
+* **Pieces and bits are not kept**: they go when the flight is left, saved or loaded, and pieces in high
+  time warp and when they are more than 2.4 km from the craft being flown. The marks on the ground and the
+  torn parts still there are kept in the save since 0.3.0 (see How it works); a torn part of a craft that is not
+  near when the game saves keeps what the last save said of it. Tried through the development build's own
+  keep and lay-again (2026-10-19); a quicksave and quickload with the released mod, not yet.
 * **At most so many pieces** ("Pieces at most", 150 as installed): in a very big crash the oldest go early.
   At most 900 bits, 24 scars and 16 craters at once.
 * **The fire on a burning wreck** is puffs of flame and smoke laid into the air where it burns, not one of the

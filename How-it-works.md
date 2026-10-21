@@ -52,7 +52,10 @@ thread while the craft is still falling, once for each kind of part (every FL-T8
 
 From the first time a part is hurt, the mod draws it in place of the game: the part's own renderers are
 hidden and its panels are drawn as they now are, with what has happened to them (below), wherever a panel is
-gone the inside of the skin and its torn edges, as thick as the wall, and blackened where it burned. The part
+gone the inside of the skin and its torn edges, as thick as the wall, and blackened where it burned (since 0.3.0 the
+inside shows the structure that holds a tank's wall round: a ring frame every 1.1 m up the part, its flange's lit edge
+and the shadow it throws down the wall, with lighter ribs between; painted on the inside as it comes round, so that it
+follows every dent and tear of the wall it is on). The part
 itself stays a part of the craft, joined to the parts beside it. As soon as any of its skin is gone its own
 colliders give way to the convex hull of what is left of its skin (so that a tank that has lost its underside
 sits lower, and a torn tank no longer rolls), set back into the ground by as much as it has dug in, and its
@@ -75,6 +78,9 @@ and nothing to the strength, so a full tank bursts sooner than an empty one, as 
 **crushes the part by that share of its length, at the end that hit**: the skin there is pushed in, and
 folds as a thin tube driven end on folds (in rings, bulging out more than in); the panels flattened right
 down are torn off as crumpled pieces; a tank on its side is flattened from below. A small blow dents it.
+An engine's bell (since 0.3.0) crumples in short folds, as thin steel does when crushed (folds about 1.8 times
+the square root of its radius times its wall, under a tenth of a metre for a bell), a crumpled cone rather
+than a smooth dent: tried on the test rocket's Terrier, crushed 0.5 m in from one side.
 If it holds, the craft's going into the ground at that point is stopped, with a little bounce (an eighth of
 the speed), and the ground's bite takes some of its speed along it. If it does not, it is crushed through,
 and the craft goes on into the ground that much slower, for the next part to take.
@@ -180,12 +186,42 @@ the earth of the place (the picture is made again when the place is another worl
 mesh cannot go below the ground's own surface (the ground would be drawn over it), so a scar's floor is drawn at
 the ground's level and its depth is in its shading, its lips and the wreck sitting down in it.
 
+## What the ground is (since 0.3.0)
+
+Until 0.3.0 all ground that was not paving was soil. Now it is read from the world's own map of its biomes where the
+wreck is (what the game's science asks): on Kerbin its ice caps and tundra are snow, its deserts, badlands and shores sand,
+its mountains bare rock, the rest soil; the airless moons are dust (the Mun, Ike, Bop, Pol, Tylo, Dres); Minmus's flats ice
+and its slopes dust; Duna sand, with ice at its poles; Laythe's dunes and shores sand; Vall and Eeloo ice; Moho and Gilly
+rock. Each holds a wreck its own way, against soil's (or, for the hard ones, paving's):
+
+| Ground | Slides | Digs in | Throws | Scar |
+| --- | --- | --- | --- | --- |
+| Soil | as before | to a quarter of its width | clods, slabs of turf, brown dust | dark moist earth |
+| Sand | as soil, ploughs a third harder | half as deep again | pale dust, no clods | nearly as pale as the top |
+| Snow | half as hard (a quarter of its weight) | 2.4 times as deep, packing it down | lumps of snow, white powder | blue-grey in its own shade |
+| Dust (the moons) | a tenth harder, ploughs a fifth harder | a fifth deeper | grey dust, no clods | a little darker than the top |
+| Ice | as paving at three tenths of its grip: far | not at all | a little ice dust | scored white |
+| Rock | as paving, three tenths harder, steel catching | not at all | sparks off steel, a little grit | a scrape, no crater |
+
+Where the figures come from is on the [Research](Research) page. Seen at the open ground north of the runway with each
+kind given in its place (the development build's `ground=` test word): the test rocket thrown at 70 m/s, 4 degrees down,
+lay 48 m from where it first touched on soil and 73 m on snow, its scar grey-white and wider; on sand its engines and tanks
+lay 29 m on (its pod, thrown, further).
+
 ## What becomes of a part
 
 * **A tank torn open leaks.** Torn (any panel gone) or crushed in, it splits: what is in it comes out and
   pushes the craft the other way as it goes. Where there is oxygen in the air it catches three times in
   four; where there is none, only a tank that carries its own oxidiser burns, and then it does. Not alight,
   it runs out over some seconds and nothing goes up.
+* **What runs out stains the ground (since 0.3.0).** Liquid fuel or oxidiser running out of a split (not a solid
+  booster's, nor a gas) falls on the ground under the hole, if that is within 40 m, and spreads there as a spill
+  does: to a film some 3 mm deep on paving, while soil soaks it up and is covered less widely, and as a dark, wet
+  stain with a ragged edge. In the game (2026-10-18): an FL-T800's 4 t, split low on the test rocket on the launch
+  pad, made a stain 26 m across on the pad's concrete (28 m is the most). **Alight, it burns where it lies** as a
+  pool fire: 0.055 kg a square metre a second, as kerosene pool fires burn (31 kg a second there), its flame as tall
+  as Heskestad's correlation has it (some 31 m for a pool 28 m across, 5 m for one 2 m across) under thick black
+  smoke that climbs as a column, until the fuel is gone. `Fuel on the ground` turns it off.
 * **Alight, what is in it goes up** a moment to a second and a half later (the worse the tear, the sooner):
   the game's own explosion where the tear is, made by Volumetric Explosions (where installed) from what was in
   the tank, told it was a crash and how fast. The skin near the tear is blown away as burning, blackened
@@ -240,6 +276,25 @@ the ground's level and its depth is in its shading, its lips and the wreck sitti
   oldest go, those lying still first, sinking into the ground as they shrink. Each goes after "How long
   pieces stay" (two minutes as installed) anyway. A piece that goes is kept, hidden, for the next one to use.
 
+## Kept in the save (since 0.3.0)
+
+What a crash leaves is written into the game's own save (a scenario of the mod's, `Kept`), so that a quicksave
+and a quickload, or leaving the flight and coming back to it, find the wreck as it was:
+
+* **the marks on the ground**: each scar's and scrape's points along it (where, which way across and up, how
+  wide and deep, how far along), each crater's place, turn, size and slant, each fuel stain's place, what was
+  spilt and burnt, and whether it burns; laid again on loading once the ground under them is there (the world's
+  ground is built over the first seconds of a scene);
+* **the torn skin of every part still there**: which panels are gone and which are burnt, where it was crushed
+  and dented and how far, which panels are bent back and how, how far it has dug into the ground; done again on
+  loading once the part is near and its shape is cut, nothing thrown (what was thrown is gone).
+
+The loose pieces and bits are not kept: they go when the flight is left, as they go in time anyway. In the game
+(2026-10-19, the development build's own keep and lay-again, the game's save being the released mod's): two
+scars, a fuel stain and the test rocket's FL-T400 torn open (41 panels gone) written in 17 KB; the marks taken
+away and the tank mended, then all of it read back: the scars and the stain where they were, the tank torn as it
+was.
+
 ## With Volumetric Explosions
 
 The explosions come from the game's own, as always. Through the ways in the explosions mod has for other
@@ -266,3 +321,10 @@ mods, this mod says once a frame what else is burning or rising:
   in it although the tank itself is still there.
 
 The explosions mod's smoke goes round the bigger pieces as they fly (`Movers`), and round craft.
+
+## With Smooth Running
+
+The bits go with the game's moving frame, as the craft do, and are moved every frame. Where Smooth Running carries the
+craft on between the game's physics steps, the bits are carried on with that frame, all at once, by their root
+(`Keystone.Motion.RideWithFrame`); their particles are kept in that root's own space for it. The pieces are loose bodies
+of the game's own kind, which Smooth Running carries itself (2026-10-18).

@@ -275,6 +275,37 @@ seconds of dust and vapour off it) is a little more than a real one would show, 
 thrown forward and sideways, most within a few metres; a crater's rim is heaped up on the far side. A tank that
 goes up leaves its rings and stringers among its torn panels; an engine comes away whole.
 
+### What the ground is (third round, 2026-10-18)
+
+Until 0.3.0 every ground that was not paving was soil. The game knows more: each world has a map of its biomes (what its
+science asks), and the mod reads it where a wreck is (`Ground.KindAt`): on Kerbin the ice caps and tundra are snow, the
+deserts, badlands and shores sand, the mountains bare rock; the airless moons dust; Minmus's flats ice; Duna sand with ice
+at its poles; Vall and Eeloo ice; Moho and Gilly rock.
+
+* **Snow:** aluminium on snow about 0.35 at 0 °C dry, 0.4 wet (handbook figures:
+  [Engineering ToolBox](https://engineeringtoolbox.com/friction-coefficients-d_778.html)); a fast heavy wreck melts a film
+  under itself and slides on less (taken: a quarter of its weight). A heavy body sinks into snow and packs it down rather
+  than throwing it (a wreck digs in up to 2.4 times as deep as in soil), and what it throws is lumps of packed snow and a
+  white powder that soon settles.
+* **Ice:** saline ice on aluminium about 0.1, varying with speed, roughness and temperature
+  ([Advances in Tribology, 2016](https://openresearch.lsbu.ac.uk/download/df98097e9964333cf3edbe70d1110033a21c9ef4c6143d9e6ec56d94c4c13984/2126492/1483951.pdf));
+  aluminium under melting pure ice at most 0.04 ([Annals of Glaciology](https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/B8BBCAB73AB9199FF126ABD74C888D13/S0260305500010910a.pdf/friction-of-melting-ice.pdf)).
+  Nothing ploughs it: a wreck slides on it as on paving, with three tenths of paving's grip, and slides far.
+* **Wheeled aircraft on snow and ice** brake at 0.05 (wet snow) to about a quarter (poor) of their weight, half the
+  measured runway friction on dry compact snow or ice ([Flight Safety Foundation](https://flightsafety.org/wp-content/uploads/2016/10/asw_nov10_p30-32.pdf);
+  [SKYbrary](https://skybrary.aero/articles/surface-friction-measurement-and-prediction-winter-operations)): of the same order.
+* **Sand** grips about as soil does but flows round what ploughs it: a wreck sinks half as deep again and ploughs a third
+  harder, and throws no clods or turf, only a pale cloud of it.
+* **Rock** is harder and rougher than concrete: slid on as paving with three tenths more grip, steel catches on it, sparks
+  fly; it takes no crater and leaves a scrape, not a scar.
+* **The Moon's dust** is fine, angular grains that interlock (a friction angle of thirty to fifty degrees in the Apollo
+  soil mechanics experiments): a wreck ploughs it harder than soil and throws it as dust, grey, with no clods.
+
+**→** `Ground.Feel`: on each kind, the soil's or the paving's figures times its own (friction, ploughing, how deep it
+digs, how a torn skin scoops and holds), what it throws (turf only from soil, clods only from soil and snow, sparks from
+paving and rock) and the dust it raises (white, pale, brown or grey, more or less of it). The scar's colours by kind as
+well: snow white with blue-grey shade in the trench, sand tan, ice pale.
+
 ### Tumbling
 
 Asiana's fuselage pivoted 330° and hit again; the Boeing 720 swung to side-on; light aircraft slap down after
@@ -345,6 +376,26 @@ along metal), leaks, and pushes its craft the other way while it does (the jet's
 25 m/s). In a vacuum the leak shows only if it burns, as a flame (the explosions mod has no smoke where there
 is no air). A real tank would usually leak for longer than this mod lets it before it goes; the user asked for
 "leak for a second then explode". Pieces in a vacuum have no drag and fly on.
+
+### Fuel spilt on the ground (2026-10-18)
+
+* A liquid let out onto a flat, hard floor spreads until it is a film a few millimetres deep; kerosene and jet fuel
+  on concrete stop at about 3 mm, while soil soaks them up, so that a spill on it covers less ground and is
+  deeper in the earth (fire engineering takes 1 to 10 mm for unconfined spills, thinner on smooth floors: SFPE
+  Handbook, spill fires). Wet with fuel, concrete and earth both go dark.
+* A pool of kerosene or jet fuel burns away some 0.04 to 0.055 kg a square metre a second once it is more than a few
+  metres across (Babrauskas: kerosene 0.039, JP-4 0.051, JP-5 0.054; SFPE Handbook, Burning rates), about 4 mm of
+  its depth a minute: a 3 mm film is gone within a minute or so, a deep pool in tens of minutes.
+* Its mean flame height is L = 0.235 Q^0.4 − 1.02 D (Heskestad; Q the fire's heat in kilowatts, D the pool's
+  width), the heat the burning rate times the area times 43 MJ a kilogram, about seven tenths of it set free in a
+  sooty flame: 31 m for a pool 28 m across, 5 m for one 2 m across. A big hydrocarbon pool fire is mostly hidden by
+  its own black smoke, with flames seen at its foot and through it (Sandia's and the FAA's pool fire tests).
+* Its smoke rises as a plume whose speed goes as the fifth root of the fire's heat (McCaffrey's plume), some ten
+  metres a second over a fire of a gigawatt, and stands as a column hundreds of metres high.
+
+**→** Fuel run out of a split tank stains the ground under the hole, spreading to 3 mm on paving and 8 mm on soil, at
+most 28 m across; alight, the pool burns at 0.055 kg a square metre a second, its flame Heskestad's height, its smoke
+going up as a big fire's does.
 
 ## The numbers the mod uses
 
