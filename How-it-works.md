@@ -256,9 +256,18 @@ lay 29 m on (its pod, thrown, further).
   moved by the mod, fall, bounce once or twice off the ground and stop, and stay a minute or so (those lying
   still cost next to nothing). A part takes two milliseconds at most making pieces (four when it goes
   altogether) and always makes one; what more comes off it then is bits only, and so is more of it when the
-  frames are already slow. In a busy step (more than five milliseconds of this mod's work already) what was
-  torn off is made into pieces in the next steps, where the part has got to by then; so are a burst tank's
-  rings and stringers, and a torn part's letting go of the parts beside it.
+  frames are already slow. What can wait shares one budget a frame (eight milliseconds of this mod's work in the
+  frame's physics steps): past it, what was torn off is made into pieces in the next frames, where the part has
+  got to by then, and so are a burst tank's rings and stringers, the parts going altogether, a torn part's
+  letting go of the parts beside it, and split tanks going up; at least one of each kind is done every frame
+  (one part going or let go, taking turns: each splits the craft, the game's own heavy work), so nothing waits
+  long. Until 2026-10-24 each physics step had budgets of its own and did at least one of each whatever it had
+  spent, and a frame of two steps took up to 70 ms of this mod's on the PC; a part going costs the game itself 5
+  to 18 ms (its own destroying, the craft it splits into, every mod hearing of it). On the PC's release builds a
+  crash's worst frame came down from 52-122 ms to 56-70 (three crashes each). And while a craft that may crash is watched, one
+  untouched part's skin a frame is drawn ahead, hidden, the part drawn by its own as ever: a part's first drawing is the most
+  work its skin takes (3 to 12 ms of a crash's frame on the PC), and at the first blow only what was struck is drawn again (1 to
+  3 ms); the skins drawn ahead are let go again if the craft comes through untouched.
 * **Rings and stringers** from a torn tank (one whose skin is round about its long axis): arcs of its frames
   and bent bars, bare metal.
 * Each piece is a solid body with its share of the part's mass, a collider round it (the convex hull of a big
@@ -275,6 +284,20 @@ lay 29 m on (its pod, thrown, further).
   it moving again. There are at most so many ("Pieces at most", 150 as installed): when there are more, the
   oldest go, those lying still first, sinking into the ground as they shrink. Each goes after "How long
   pieces stay" (two minutes as installed) anyway. A piece that goes is kept, hidden, for the next one to use.
+
+## Wrecks moving further off (since 0.4.0)
+
+The game puts a craft on the ground or the sea on rails, frozen where it is, once it is 350 m from the craft being flown
+(2.25 km in the air): a wreck still sliding there, or a piece still tumbling, stopped dead mid-slide. Physics Range Extender
+widens every craft's ranges for that, with known faults where craft far off on the ground are thrown about as the game moves
+its frame under a fast craft. Here only the wrecks a crash is watching get the air's 2.25 km on the ground and the sea too, each
+craft's own ranges and not the game's, and only while it is watched: once a wreck is left as it lies, its ranges are given back
+as the game had them, and while the craft flown goes faster than 250 m/s every wreck has the game's own. A setting, "Wrecks
+moving further off", on as installed.
+
+Tried (2026-10-24, the Mac): the test rocket thrown at the grass east of the pad at 250 m/s: pieces 443 and 488 m from the
+craft flown slid on at 1.0 and 0.8 m/s in physics where the game would have frozen them; each, come to rest, was given the
+game's 350 m back and put on rails (DEV `Fragmentation.Tests.Ranges`).
 
 ## Kept in the save (since 0.3.0)
 

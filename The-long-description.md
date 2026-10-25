@@ -72,6 +72,7 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
 | Pieces at most | 150 | |
 | How long pieces stay | 120 s | |
 | Leaks, fires and dust | on | needs Volumetric Explosions |
+| Wrecks moving further off | on | (0.4.0) off: a wreck on the ground goes on rails at 350 m from the craft flown, as the game has it |
 
 ## Good to know
 
