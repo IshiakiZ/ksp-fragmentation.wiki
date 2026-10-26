@@ -357,3 +357,19 @@ day; the development build, by day). A craft put so high over the ground by the 
   own smoke, a piece of the wreck lying between them.
 * No exception in the game's log. Smoke trailing from single pieces in flight was not made out in any of these:
   the blast's own smoke hid them from where the camera stood.
+
+## Cabins (2026-10-25, the Mac): 0.5.0
+
+The development build of every mod, in the test save "AI Sandbox", each throw from a fresh quickload by
+`tools/dev/scratch-2026-10-25/crewcrash.py` (the same `Throw`), the crew's fate from the game's log and this mod's notes.
+
+| Throw | Before 0.5.0 | With 0.5.0 |
+| --- | --- | --- |
+| The test rocket (Bill in its Mk1 pod) onto the runway, 80 m/s, 7° down | The pod "hit paving at 16 m/s: crushed in, hurt 0.07", split, its monopropellant went up (23 kg), slid 100 m: 28 % of its shell left, **Bill alive in it** | Twice. Once its leak did not catch: 80 % of its shell left, Bill alive (the pod's monopropellant ran out). Once nose first (55° down, 60 m/s): split, alight, went up 1.6 s later, "broke up into 5 pieces after its own propellant going up in it; killed with it: Bill Kerman" |
+| Kerbal X (Bill and Bob in its Mk1-3 pod) nose first onto the runway, 70 m/s, 60° down | | "Mk1-3 Command Pod hit paving at 67 m/s: crushed through ... broke up into 3 pieces and went up (120 kg) after its cabin crushed in (the ground at 67 m/s); killed with it: Bill Kerman, Bob Kerman": eleven throws, each the same way (1 to 6 pieces) |
+| The Aeris 3A (Zelcas in its Mk1 Cockpit) into the grass, 100 m/s, 15° down | (the cockpit's 40 m/s: a 37 m/s blow was within it, not even a dent) | "broke up into 6 pieces and went up (30 kg) after its cabin crushed in (the ground at 37 m/s); killed with it: Zelcas Kerman" |
+| The Aeris 3A wheels up, nose 5° down onto the runway, 60 m/s, 6° down | | the cockpit scraped open, split and leaking (30 kg, alight), went up 1.2 s later (58 % of its skin left): broke up, Zelcas killed. Wheels up and nose up at 50 and 80 m/s the cockpit never touched |
+| The test rocket nose first with `Cabins break up too` off | | as before 0.5.0: the pod crushed through at 56 m/s, went up with 10 % of its shell left and broke up the old way (Bill killed by the game as it went) |
+
+Not tried: a cabin striking the sea, cabins in a collision between craft (both go through the same rule), cockpits from
+other mods (they are cabins by their crew capacity, as the stock ones), and anything of 0.5.0 on Windows (it is plain C#).

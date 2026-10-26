@@ -245,6 +245,36 @@ lay 29 m on (its pod, thrown, further).
   or whose meshes cannot be read, breaks up the old way: when hurt past whole, its skin is cut there and then
   into a few pieces and it goes.
 
+## Cabins (since 0.5.0)
+
+Asked for on 2026-10-25: "make it so that the cockpit where the Kerbals reside can blow up and fragment too". Until then a
+cockpit or pod came out of nearly every crash whole, its crew alive, the rest of the craft in pieces round it, for two reasons:
+
+* **What a part takes before it is crushed through goes as the square of its crash tolerance** (see A blow), and the game's
+  tolerances for cabins are gameplay numbers: 14 to 20 m/s for the capsules (so that one survives a hard landing on land), 40 to
+  50 m/s for the aeroplanes' cockpits and cabins (so that a hard landing on the runway does not lose the crew), where a tank has 6.
+  The Mk1 Cockpit took 35,000 kJ to crush through, an FL-T400 tank 160: 8 to 13 times what a capsule of the cockpit's weight
+  takes. So a cabin's structure is now reckoned at no more than a capsule's tolerance, 14 m/s (the Mk1 pod's own), for what it
+  takes, what is only a touch, and what a slide along the ground does to it. The Mk1 pod is as it was; the Mk1-3 pod and every
+  cockpit are weaker, as a capsule of their weight.
+* **Nothing tied the crew's life to their cabin.** The game kills a crew only with their part (Part.Die: each of them dies, and
+  where the game is so set a new one comes in their place after a while), and this mod let a part go only once less than a sixth
+  of its skin was left: the test rocket's Mk1 pod, crushed in and slid 100 m on its side down the runway, its monopropellant
+  gone up in it, lay with 28 % of its shell left and Bill sitting in it unhurt. Now **a crewed cabin broken open goes to pieces,
+  and its crew with it**, the game's own way: crushed in by a quarter of its length, or with less than three fifths of its shell
+  left (torn off, ground away, blown off), or with its own propellant gone up in it (a burst inside the cabin: the split
+  monopropellant tank that every pod and cockpit carries leaks and, in air, catches three times in four, as a tank does). It goes
+  as a tank does: what is left of its skin in pieces, hot and burning where it burst, and its explosion if anything that burns is
+  left in it. The log says who died with it.
+
+A cabin with nobody in it is only weaker (it tears as any part does). A cabin that is dented, scraped or holed a little keeps its
+crew: a pod slid down the runway on its side at 78 m/s, its leak not alight, kept four fifths of its shell and its kerbal.
+`Cabins break up too` (on as installed) turns both off: a cabin as strong as the game makes it, its crew alive while any of it
+is left.
+
+With Smooth Portraits 0.3.0, a kerbal killed so has their last moments in their portrait (what the cabin's camera saw: the blow,
+the flash and the fire's light, the picture breaking up and the feed lost).
+
 ## The pieces
 
 * **Panels**: each panel torn off becomes a piece made of its own triangles, with the inside of the skin and

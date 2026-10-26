@@ -100,6 +100,20 @@ What it does not do, or does only roughly. Nothing here is hidden from the other
 * Mods that destroy parts their own way (BDArmory's weapons, say) are not affected: this mod only decides what
   blows from running into things do.
 
+## Cabins (since 0.5.0)
+
+* **A cabin's strength is a rule, not a measurement**: no more than a capsule's crash tolerance (14 m/s, the Mk1 pod's) for any
+  part with seats, whatever the game gives it, and its crew are killed once it is crushed in by a quarter of its length, has less
+  than three fifths of its shell left, or its own propellant has gone up in it. A real crew's chances in a crash turn on far
+  more (their seats, their straps, where the cabin gives way); here they live or die with their cabin as a whole.
+* **The crew die only as the game kills them**: with their part. A cabin broken open goes to pieces, all of it; there is no
+  cabin left lying torn open with its crew dead inside, nor kerbals thrown out of a wreck.
+* **See-through pieces are not torn:** what a part draws with a see-through material (the Mk1 Cockpit's flag, glass on other
+  mods' cockpits) is left drawn as it is while the part is torn, until the part goes (the stock pods and cockpits' windows are
+  painted on their skin and are torn with it: looked at in the game, 2026-10-25).
+* **A part with seats is a cabin** however little it is built for crew (the external command seat, a passenger cabin): it is
+  given a capsule's strength at most, which leaves those whose tolerance is below it (the seat's 6 m/s) as they were.
+
 ## Where it has been run
 
 On a Mac (Apple M5 Pro, KSP 1.12.5 under Rosetta, OpenGL), and on Windows 11 (KSP 1.12.5, Direct3D 11) on
