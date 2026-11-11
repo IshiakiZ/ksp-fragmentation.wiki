@@ -62,7 +62,10 @@ Explosions](https://github.com/IshiakiZ/ksp-volumetric-explosions) is not needed
 
 ## Settings
 
-In the Keystone window (the keystone button on the game's toolbar, or Option-K on a Mac, Alt-K elsewhere).
+In the Keystone window (the keystone button on the game's toolbar, or Option-K on a Mac, Alt-K elsewhere). With Keystone
+0.11.0 the page has a Simple view (the settings most worth knowing) and an Advanced one (every setting): the fine details
+marked *Advanced* are in the Advanced view only, and with an older Keystone on the page with the rest. Each as installed
+is the crash as it was before them.
 
 | Setting | Installed as | |
 | --- | --- | --- |
@@ -71,8 +74,13 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
 | How tough parts are | 1 | more: craft hold together longer |
 | Pieces at most | 150 | |
 | How long pieces stay | 120 s | |
+| Small bits of wreckage *Advanced* | 1 | how many small bits of metal, bolts and foil a part throws as it breaks up: 0, none (the pieces of its skin are left). Up to 3 |
+| Earth thrown up *Advanced* | 1 | how many clods and tufts of turf a blow and a slide throw out of the ground: 0, none (the marks in the ground are left). Up to 3 |
+| Sparks *Advanced* | 1 | how many sparks steel dragged along paving throws (an engine's bell, a heavy part's fittings): 0, none. Up to 3 |
 | Leaks, fires and dust | on | needs Volumetric Explosions |
 | Wrecks moving further off | on | (0.4.0) off: a wreck on the ground goes on rails at 350 m from the craft flown, as the game has it |
+| Sounds | on | the crash heard: grinding, ploughing, the crunch of each blow, metal tearing |
+| How loud *Advanced* | 1 | the crash's sounds against the game's own volume for craft, 0 to 2: past 1 the quiet ones gain most (none is louder than the game lets a sound be) |
 
 ## Good to know
 
