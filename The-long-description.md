@@ -10,7 +10,7 @@ open, scoops up the earth and stops within tens of metres, leaving a scar of tor
 panels, rings and shreds of itself, every piece trailing a little smoke. Parts from other mods break up as the
 game's own do.
 
-![The same rocket thrown at the grass at 70 m/s, 3 degrees down, with Fragmentation (above) and without it (below)](img/fragmentation-beside.jpg)
+![The same throw twice, a Kerbal X flung flat along the runway at 60 m/s, without Fragmentation (above) and with it (below), 1 and 3 seconds after it hits](img/fragmentation-beside.jpg)
 
 *The same throw, filmed twice from the same place, each time in a scene loaded afresh, at the same moments: 0.9,
 1.4, 2.0, 2.9 and 5.6 seconds after the throw; the test rocket's tanks a tenth full, so that its fire does not hide
