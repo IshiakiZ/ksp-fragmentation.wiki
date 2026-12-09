@@ -196,10 +196,10 @@ rock. Each holds a wreck its own way, against soil's (or, for the hard ones, pav
 
 | Ground | Slides | Digs in | Throws | Scar |
 | --- | --- | --- | --- | --- |
-| Soil | as before | to a quarter of its width | clods, slabs of turf, brown dust | dark moist earth |
-| Sand | as soil, ploughs a third harder | half as deep again | pale dust, no clods | nearly as pale as the top |
+| Soil | as before | to a quarter of its width | clods, slabs of turf, brown dust | brown earth about as light as the grass, moist at its edges |
+| Sand | as soil, ploughs a third harder | half as deep again | pale dust, no clods | nearly as pale as the top, warmer where damp |
 | Snow | half as hard (a quarter of its weight) | 2.4 times as deep, packing it down | lumps of snow, white powder | blue-grey in its own shade |
-| Dust (the moons) | a tenth harder, ploughs a fifth harder | a fifth deeper | grey dust, no clods | a little darker than the top |
+| Dust (the moons) | a tenth harder, ploughs a fifth harder | a fifth deeper | grey dust, no clods | as light as the top, darkened by its own lumps' shade |
 | Ice | as paving at three tenths of its grip: far | not at all | a little ice dust | scored white |
 | Rock | as paving, three tenths harder, steel catching | not at all | sparks off steel, a little grit | a scrape, no crater |
 
@@ -208,12 +208,55 @@ kind given in its place (the development build's `ground=` test word): the test 
 lay 48 m from where it first touched on soil and 73 m on snow, its scar grey-white and wider; on sand its engines and tanks
 lay 29 m on (its pod, thrown, further).
 
+## The ground's colour (since 0.8.0)
+
+Until then a scar's earth, its clods and the dust a wreck raised were each kind of ground's own colour on each world, set
+by hand: one brown wherever Kerbin has soil, one tan for all its deserts, one grey for all the Mun. They did not always
+match the ground they lay on (the owner's brother: the trails "don't always match the actual terrain color"), and under
+grass a scar's floor was near black, a third as light as the grass beside it.
+
+Now they are read from the terrain where the wreck is. The game colours each corner of the terrain's meshes from the
+world's own colour maps (with its noise and its land classes) and draws its pictures of the ground's grain over them. The
+colour of the triangle under the wreck is read and taken as it looks once drawn, so much lighter or darker and so much more
+or less saturated on each world, as measured on the screen with patches laid in the ground's own colour beside it:
+
+| World | Lighter or darker | Saturation |
+| --- | --- | --- |
+| Kerbin | 1.1 | 1.27 |
+| The Mun | 0.63 | as it is |
+| Minmus | 0.84 | as it is |
+| Duna, and the worlds not measured | 0.85 | as it is |
+
+Sand, snow, dust and ice are themselves to the bottom: a scar in them is their own colour, damp or packed a little darker or
+warmer. Under grass it is the world's own earth (Kerbin's brown, Eve's purple) at four tenths of its saturation, made 1.35
+times as light as the grass: in photographs bare soil beside grass is as light as the grass or lighter, and a scar's floor,
+moist and in its own walls' shade, comes out a little darker than that. Measured on the screen with the sun 40 degrees up,
+the scar's floor beside the ground round it:
+
+| Ground | Before | Now |
+| --- | --- | --- |
+| Kerbin's grassland | 37 22 5 beside 71 92 30: 30 percent as light, near black | 97 78 57 to 99 80 58 beside 86 110 39: 86 to 88 percent, the brown of churned mud |
+| Kerbin's desert | 115 94 59 beside 154 122 63: 77 percent, greyer than the sand | 130 103 50 beside 154 122 63: 84 percent, the sand's own tan |
+| The Mun | 57 56 56 beside 95 92 92: 60 percent | 75 73 74 beside 96 94 95: 77 percent |
+
+Where the terrain's colour cannot be read (the space centre's lawns and paving, a building, ground that keeps no colours)
+it is the kind's own colour, as before.
+
 ## What becomes of a part
 
 * **A tank torn open leaks.** Torn (any panel gone) or crushed in, it splits: what is in it comes out and
   pushes the craft the other way as it goes. Where there is oxygen in the air it catches three times in
   four; where there is none, only a tank that carries its own oxidiser burns, and then it does. Not alight,
   it runs out over some seconds and nothing goes up.
+* **And nothing burns on without air to burn in** (since 0.8.0). Until then only the leak itself
+  knew of the oxygen: the pool under it, the wreck, its pieces and their shreds burned on Duna as they do on Kerbin.
+  Where the air has no oxygen, or is thinner than 5 kPa (Duna, Eve, the Mun, and above some 20 km on Kerbin), a pool
+  on the ground is not lit, unless its fuel and oxidiser light each other as they meet (nitrogen tetroxide and a
+  hydrazine, which some mods add); a wreck burns on for a second and a half to four where what went up had its own
+  oxidiser, and not at all where it had none; and its pieces and shreds burn only if they are solid propellant's.
+  Solid propellant burns everywhere as it did.
+* **What burns goes by the game's clock under time warp** (since 0.8.0): pools of fuel, burning
+  pieces and bits, and how long a hot piece smokes and glows. (A wreck's own fire ends as it goes on rails, as before.)
 * **What runs out stains the ground (since 0.3.0).** Liquid fuel or oxidiser running out of a split (not a solid
   booster's, nor a gas) falls on the ground under the hole, if that is within 40 m, and spreads there as a spill
   does: to a film some 3 mm deep on paving, while soil soaks it up and is covered less widely, and as a dark, wet
@@ -221,7 +264,10 @@ lay 29 m on (its pod, thrown, further).
   pad, made a stain 26 m across on the pad's concrete (28 m is the most). **Alight, it burns where it lies** as a
   pool fire: 0.055 kg a square metre a second, as kerosene pool fires burn (31 kg a second there), its flame as tall
   as Heskestad's correlation has it (some 31 m for a pool 28 m across, 5 m for one 2 m across) under thick black
-  smoke that climbs as a column, until the fuel is gone. `Fuel on the ground` turns it off.
+  smoke that climbs as a column, until the fuel is gone. Its fuel burns away at every step of the physics, and its
+  flame is told to the explosions mod once a frame (since 0.8.0; until then it was told at every step, and the
+  simulated air laid it as many times over as the frame had steps, five at ten frames a second, and not at all in a
+  frame with none, its flame blinking out). `Fuel on the ground` turns it off.
 * **Alight, what is in it goes up** a moment to a second and a half later (the worse the tear, the sooner):
   the game's own explosion where the tear is, made by Volumetric Explosions (where installed) from what was in
   the tank, told it was a crash and how fast. The skin near the tear is blown away as burning, blackened
@@ -304,6 +350,12 @@ the flash and the fire's light, the picture breaking up and the feed lost).
   piece, a box round a small one), and the speed that point of the part had, thrown as what tore it off would
   throw it: what the ground tore off is left behind, what a blow crushed is thrown out from the part, what a
   burst blew off is thrown out from the burst. What was going into the ground is sprayed out along it.
+* **What a burst throws keeps its speed** (since 0.8.0): its pieces and shreds keep all the speed that point of the part
+  had, the burst's kick on top; nothing at a burst takes any away, and the air's drag on each is its own after. Until
+  then they kept four fifths of it, so that a tank bursting at 300 m/s left its pieces 60 m/s behind its fireball at
+  once. A Kerbal X crashed at 105 m/s: with four fifths kept, the middle of its wreckage came to rest 110 m from where
+  it first lost a part; with all of it, it was 284 m on after 15 s, its heaviest piece 361 m on (see [What was
+  tested](What-was-tested)).
 * They are the game's own kind of loose object (as a fairing's panels are once cast off), so the game moves
   them with everything else when it shifts the world about. The air's drag on them is the mod's own (a
   tumbling plate, by its area); their weight is the game's while the craft being flown is whole, the mod's
@@ -346,7 +398,14 @@ The loose pieces and bits are not kept: they go when the flight is left, as they
 (2026-10-19, the development build's own keep and lay-again, the game's save being the released mod's): two
 scars, a fuel stain and the test rocket's FL-T400 torn open (41 panels gone) written in 17 KB; the marks taken
 away and the tank mended, then all of it read back: the scars and the stain where they were, the tank torn as it
-was.
+was. On Windows (2026-12-05, the release build in a test game) a crash's marks were laid again from the game's save
+at the next flight's start, where they were, its pool still alight.
+
+**A pool alight burns on while it is kept** (since 0.8.0): the save keeps the game's time, and as the marks are laid
+again each pool alight has burnt what it would have burnt in the time gone by (0.055 kg a square metre a second), and
+is out if that was all its fuel; the game's log says how long they were kept and how many pools burnt out meanwhile.
+Until then a pool left alight burned on afresh where it was, however long after. This has not yet been seen at work in
+the game: between two test flights only seconds pass.
 
 ## With Volumetric Explosions
 
@@ -356,8 +415,8 @@ mods, this mod says once a frame what else is burning or rising:
 * **Every piece trails a little smoke**: a wisp for a few seconds off one torn out of the ground or crushed,
   smoke for longer off one that came out of a fire, flame and smoke off one that burns; and so do the bits
   that came out of a fire, and a hundred of the others. These go through the way in added for this mod
-  (`Trails`): each is laid as puffs straight into the patch of air it is in or near, and never begins a patch
-  of its own (beginning one is the dear part of the explosions mod's work; see What was tested).
+  (`Trails`), which lays them only where the explosions mod is working the air out already, and never has it
+  begin anywhere new for them (beginning is the dear part of the explosions mod's work; see What was tested).
 * **The wreck's fire goes with it**: after a tank has gone up, the wreck burns where it went up and goes on
   burning as it slides, dying down over twenty seconds or so: puffs of flame and black smoke laid where the
   burning part is, frame by frame, into the air it is in (the same way in as the pieces' smoke), so that its
@@ -368,12 +427,45 @@ mods, this mod says once a frame what else is burning or rising:
   crash ran at 28 and 33 frames a second in its first two seconds with them, against 41 and 45 without; see What
   was tested. Asked so, it says what each is: a burning leak a jet, a wreck on fire something burning with no
   jet, whose smoke rises off it as a plume.)
-* **The dust and earth** a craft throws up sliding over soil: brown, in the patch of air it is in.
+* **The dust and earth** a craft throws up sliding over soft ground (none off paving, bare rock or ice): as light and
+  as brown as the ground's own colour there (since 0.8.0), in the air it is in.
+* **A pool alight** (since 0.3.0): its flame and smoke, held to the ground where it lies, through the explosions mod's
+  way in for things burning (`Sources.Burning`).
 * **A tank that goes up and stays** is noted to the explosions mod as a part that died would be, with what
   was in it, through the way in added for this mod (`Records.Burst`), so that its blast is made from what was
   in it although the tank itself is still there.
 
-The explosions mod's smoke goes round the bigger pieces as they fly (`Movers`), and round craft.
+**Where it is drawn.** From Volumetric Explosions 0.13, on Windows with the game's Direct3D 11, that mod works its fire
+and smoke out as moving air on the graphics card (its simulated air), in windows: blocks of air it keeps round each
+explosion and round the exhaust of the craft being flown, while anything is laid in them and for a while after (two
+big blasts' windows at most: for a third, the one quiet longest is let go). It makes none where the air is thinner
+than 1 kPa. What this mod says goes there so:
+
+* **The pieces' and bits' smoke and a slide's dust**: inside a window, made by the air itself as its own smoke, dust
+  and heat; outside every window, **not drawn at all**. A piece flung far from the windows trails nothing, and on the
+  Mun, high over Kerbin or in orbit none of it is drawn while the simulated air runs.
+* **The wreck's fire**: inside a window, made by the air as its own smoke and heat, its flame drawn as a tongue from
+  where it burns; outside every window, as the explosions mod's particles, as before. A wreck that slides out of the
+  windows burns on as particles there, but stops trailing smoke.
+* **A leak**: its jet is the explosions mod's particles, inside the windows and out (the air takes no jet but an
+  engine's, through Rocket Smoke); inside a window its trail of smoke is laid in the air as well.
+* **A pool alight**: inside a window, made by the air as its own fire, its flame as tall as its heat makes it, under
+  its own black smoke; outside every window, as the explosions mod's particles, as before. The same pool can change
+  from one to the other as windows come and go, and the particles' smoke it laid before a window came lives out its
+  life beside the air's.
+* **A tank going up**: its blast is the explosions mod's. Where two kilograms or more burn, the air makes its fireball,
+  smoke and fire (a window is found or made for it), and its sparks, flying pieces and shock front are particles; under
+  two kilograms, nothing in the air, only a thud of dust on the ground at the simulated air's medium and high levels;
+  in air thinner than 1 kPa, all of it is particles.
+
+Where the simulated air does not run (on OpenGL: a Mac, Linux, or a Windows game started with `-force-glcore`; on a
+card too slow for it; with `simulated_air = false` in that mod's settings; with a copy of it older than 0.13), all of
+it is the explosions mod's particles, in its patches of air, as with its 0.12.0: the trails are laid as puffs straight
+into the patch of air they are in or near, and never begin a patch of their own, so that a piece flung far from any
+fire trails nothing; a pool alight is worked out in a patch of air held to the ground under it.
+
+In the particles the smoke goes round the bigger pieces as they fly (`Movers`), and round craft. The simulated air
+does not read `Movers`: there the pieces push nothing aside.
 
 ## With Smooth Running
 

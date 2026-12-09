@@ -231,6 +231,18 @@ craters are made only by blows over 8 m/s into the ground, as wide as the cube r
 for 250 kJ, four and a half metres for 25 MJ: the crashes above are far beyond anything a game rocket does), longer
 along the way the part came the shallower it came in, and with the earth heaped up on the far side.
 
+### The colour of torn earth (2026-11-23)
+
+* Tractor ruts across a green field ([geograph 8297189](https://commons.wikimedia.org/wiki/File:Tractor_furrows_in_the_grass_-_geograph.org.uk_-_8297189.jpg),
+  CC BY-SA 2.0), measured on the photograph: the grass 76 94 38, the bare soil of the ruts 113 103 74, a fifth lighter.
+* Wheel ruts in the mud of a stubble field, in sun ([geograph 5560588](https://commons.wikimedia.org/wiki/File:Wheel_ruts_in_mud_of_stubble_field_-_geograph.org.uk_-_5560588.jpg),
+  CC BY-SA 2.0): the churned mud 115 94 67.
+
+**→** Earth turned up beside grass is about as light as the grass or lighter, and brown rather than orange: its red a
+little over its green, its blue well under (about 1.2 and 0.7 of the green). In the game a scar's floor under grass had
+been a third as light as the grass beside it; it is now the world's own earth made about that light ([How it
+works](How-it-works#the-grounds-colour-since-080)).
+
 ### Soft ground, sparks, smoke and clods (second round)
 
 * **Pressed into soft soil, a body stops in a few metres.** NASA dropped CH-46 helicopter airframes onto soft soil
@@ -374,7 +386,8 @@ which already sizes it by the same cube-root law (a little smaller).
 **→** A clipped tank in orbit splits from the blow or from being dragged along the other craft (metal torn
 along metal), leaks, and pushes its craft the other way while it does (the jet's push is the flow times about
 25 m/s). In a vacuum the leak shows only if it burns, as a flame (the explosions mod has no smoke where there
-is no air). A real tank would usually leak for longer than this mod lets it before it goes; the user asked for
+is no air; and while its simulated air runs, from its 0.13, not even that: it works out no air thinner than 1 kPa,
+and lays nothing there). A real tank would usually leak for longer than this mod lets it before it goes; the user asked for
 "leak for a second then explode". Pieces in a vacuum have no drag and fly on.
 
 ### Fuel spilt on the ground (2026-10-18)
@@ -446,10 +459,12 @@ going up as a big fire's does.
   them), on another thread; what a crash then does is tear those panels off where it is hurt.
 * **Changing the ground itself**: the game makes its terrain afresh as the view moves, so a scar or a crater is
   a mesh laid on it (a scar's floor at the ground's level, with low lips), and a wreck sits down into the ground by
-  as much as it has dug in; nothing is dug out of the terrain, and the marks go when the flight is left. (Cutting a
-  hole in the drawn ground with a depth mask would need a shader of this mod's own, which cannot be built for
-  Windows here.)
-* **Sound**: none of its own; the explosions are the game's (or Volumetric Explosions').
+  as much as it has dug in; nothing is dug out of the terrain. The marks are kept in the save (since 0.3.0) and laid
+  again when the flight is come back to. (Cutting a hole in the drawn ground with a depth mask would need a shader of
+  this mod's own, and it has none.)
+* **Sound**: taken since 0.3.0. The mod makes its own as a crash goes, from noise and ringing tones (no recordings):
+  the slide, as loud as the power the dragging takes, each blow's crunch or clang, metal tearing. The explosions are
+  the game's (or Volumetric Explosions').
 * **Breakup in the air** from aerodynamic loads (Proton-M, 2013, shed its upper stage and outer tanks before
   it hit: [RussianSpaceWeb](https://www.russianspaceweb.com/proton_glonass49.html)) is the game's own, by its
   joints, and is left to it.

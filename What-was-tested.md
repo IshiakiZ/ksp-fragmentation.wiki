@@ -373,3 +373,43 @@ The development build of every mod, in the test save "AI Sandbox", each throw fr
 
 Not tried: a cabin striking the sea, cabins in a collision between craft (both go through the same rule), cockpits from
 other mods (they are cabins by their crew capacity, as the stock ones), and anything of 0.5.0 on Windows (it is plain C#).
+
+## 0.8.0 (2026-11-30 to 2026-12-05, Windows)
+
+**Nothing burning on without oxygen, 2026-11-30** (0.8.0; development builds, Windows, Direct3D, the code
+before and after by turns in the same running game; `tools/dev/scratch-2026-11-30-pc/dunatry.py only=drop`): a whole
+Kerbal X dropped from 800 m on Duna. Before, a pool went on burning until the film ended, some 20 s after the crash;
+after, smoke and nothing alight on the ground. Dropped from 150 m on Kerbin, it left a large fire and thick black smoke,
+as before. In an earlier try the old code's wreck stood in tall flames for some ten seconds on Duna. Pieces and pools
+burning by the game's clock on rails: written, but not seen (with pieces near a craft that moves, the game gives only
+physics warp, under which they always kept up).
+
+**With Volumetric Explosions' simulated air, 2026-12-05** (Windows 11, KSP 1.12.5 on Direct3D 11, an RTX 4080 SUPER at
+1280 by 720; a test game with the release builds, the simulated air at its high level, the flights filmed):
+
+* **A crash's pool fire in the air.** In the development builds the explosions mod at first took a pool alight to its
+  particles even while its simulated air ran: at the crash a flat red and yellow-green patch of fire stood among the
+  air's smoke. With the air making the pool's fire itself, that patch was gone, and the particles' time on the
+  processor at the crash came down from 6 to 10 ms a frame to 2 to 3.
+* **A pool's flame said once a frame.** In films of crashes by the pad the flames handed to the picture held each
+  pool's flame five times over: the pool was said at every physics step, and the air laid it once for each (five times
+  at ten frames a second, about twice at 25), and not at all in a frame with no step (over 50 frames a second), its
+  flame blinking out. Now its fuel burns at every step and its flame is said once a frame.
+* **What a burst throws keeps its speed.** A Kerbal X thrown at 120 m/s with its engines cut, going 104 to 106 m/s along
+  the ground when it first lost a part, measured from there: as before, the middle of its wreckage by mass was 110 m on
+  at 15 s, at rest; with all of a burst's speed kept, 284 m on at 15 s, its heaviest piece (3.76 t) 361 m on. A crash at
+  that speed sliding to a stop on grass (a friction of a half to one of its weight) would run 560 to 1,100 m; the
+  wreckage of real crashes at such speeds lies over several hundred metres.
+* **A pool kept in the save.** The game's save laid the last crash's marks again at the next flight's start, its pool
+  still alight, where the next craft was dropped; out of the air's windows (the craft 600 m up) its fire went to the
+  particles. That a pool kept alight now burns off the time gone by was not seen at work: between two test flights
+  only seconds pass.
+* **What a crash costs** with the simulated air, the release build (2026-12-06, the card free, unfilmed): a Kerbal X cut
+  at 4 s and falling back on its pad, seen from 520 m (an NVIDIA RTX 4080 SUPER at 1280 x 720, `high`), with
+  Fragmentation and with it standing aside for the flight (the game's own crash). The 33 s after: 46 frames a second
+  on average against 47, the middle 49 against 49, the slowest one per cent 14 against 14, the longest frame 129 ms
+  against 128. An earlier flight of the same crash, before the air's looks at the ground after a building falls were
+  cast together: 69 against 75 on average (the middle 78 against 91), the longest frame 115 against 103 ms, both of them
+  that look, not Fragmentation's. A launch whose boosters fell back and burst by the pad: 350 and 290 ms in the frames
+  where their tanks broke into 4 and 5 pieces, 82 ms in another flight where they exploded whole. The throw above was not
+  flown again.
