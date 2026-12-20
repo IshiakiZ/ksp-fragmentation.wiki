@@ -50,19 +50,20 @@ thread while the craft is still falling, once for each kind of part (every FL-T8
   like that is under The slide, below). Nor is a small mesh on a big part (a hatch, a ladder, a light): it comes
   away whole too.
 
-From the first time a part is hurt, the mod draws it in place of the game: the part's own renderers are
-hidden and its panels are drawn as they now are, with what has happened to them (below), wherever a panel is
-gone the inside of the skin and its torn edges, as thick as the wall, and blackened where it burned (since 0.3.0 the
-inside shows the structure that holds a tank's wall round: a ring frame every 1.1 m up the part, its flange's lit edge
-and the shadow it throws down the wall, with lighter ribs between; painted on the inside as it comes round, so that it
-follows every dent and tear of the wall it is on). The part
-itself stays a part of the craft, joined to the parts beside it. As soon as any of its skin is gone its own
-colliders give way to the convex hull of what is left of its skin (so that a tank that has lost its underside
-sits lower, and a torn tank no longer rolls), set back into the ground by as much as it has dug in, and its
-mass goes down with its skin. Drawing a torn skin is the dearest thing the mod does on the game's own thread,
-so one part's skin is drawn torn for the first time each frame (a dozen parts hurt at once are all drawn torn
-within a fifth of a second), and redrawing skins that change again is held to about three milliseconds a frame
-on average (a part being ground along the ground is redrawn a few times a second).
+From the first time a part is hurt, the mod draws it in place of the game: the part's own renderers are hidden and its
+panels are drawn as they now are, with what has happened to them (below), wherever a panel is gone the inside of the
+skin and its torn edges, as thick as the wall, and blackened where it burned (since 0.3.0 the inside shows the structure
+that holds a tank's wall round: a ring frame every 1.1 m up the part, its flange's lit edge and the shadow it throws
+down the wall, with lighter ribs between; painted on the inside as it comes round, so that it follows every dent and
+tear of the wall it is on). Its panels have the part's own paint and the glow the game gives it (since 0.9.0: a cabin's
+windows are lit or dark as its lights are, and follow them when they are switched; until then a torn cabin's windows
+shone whatever its lights were doing). The part itself stays a part of the craft, joined to the parts beside it. As soon
+as any of its skin is gone its own colliders give way to the convex hull of what is left of its skin (so that a tank
+that has lost its underside sits lower, and a torn tank no longer rolls), set back into the ground by as much as it has
+dug in, and its mass goes down with its skin. Drawing a torn skin is the dearest thing the mod does on the game's own
+thread, so one part's skin is drawn torn for the first time each frame (a dozen parts hurt at once are all drawn torn
+within a fifth of a second), and redrawing skins that change again is held to about three milliseconds a frame on
+average (a part being ground along the ground is redrawn a few times a second).
 
 ## A blow
 
@@ -310,7 +311,7 @@ cockpit or pod came out of nearly every crash whole, its crew alive, the rest of
   and its crew with it**, the game's own way: crushed in by a quarter of its length, or with less than three fifths of its shell
   left (torn off, ground away, blown off), or with its own propellant gone up in it (a burst inside the cabin: the split
   monopropellant tank that every pod and cockpit carries leaks and, in air, catches three times in four, as a tank does). It goes
-  as a tank does: what is left of its skin in pieces, hot and burning where it burst, and its explosion if anything that burns is
+  as a tank does: what is left of its skin in pieces, smoking and burning where it burst, and its explosion if anything that burns is
   left in it. The log says who died with it.
 
 A cabin with nobody in it is only weaker (it tears as any part does). A cabin that is dented, scraped or holed a little keeps its
@@ -326,7 +327,10 @@ the flash and the fire's light, the picture breaking up and the feed lost).
 * **Panels**: each panel torn off becomes a piece made of its own triangles, with the inside of the skin and
   its torn edges, as thick as the wall, all round it; bent about a line across it and crumpled by how it was
   torn (ground away and crushed panels most, a piece torn right off whole least), blackened where it burned,
-  dirtied where it was ground. An engine's bell and its machinery come away whole, dented rather than folded.
+  dirtied where it was ground. An engine's bell and its machinery come away whole, dented rather than folded. A
+  piece glows only as hot as its part was as it broke, in the game's own colour for that heat (a running engine's,
+  a part coming in from orbit; since 0.9.0): a tank burst on the pad throws dark pieces trailing smoke, some of them
+  burning, not panels glowing red all at once (thin sheet in a fireball warms by some tens of degrees a second).
 * **Bits**: with every panel, shreds of skin, flakes of paint and rivets (and from a spacecraft's skin,
   shreds of its foil blanket): too many and too small to be pieces each with a body of its own, they are
   moved by the mod, fall, bounce once or twice off the ground and stop, and stay a minute or so (those lying
@@ -381,6 +385,42 @@ Tried (2026-10-24, the Mac): the test rocket thrown at the grass east of the pad
 craft flown slid on at 1.0 and 0.8 m/s in physics where the game would have frozen them; each, come to rest, was given the
 game's 350 m back and put on rails (DEV `Fragmentation.Tests.Ranges`).
 
+## Rounds (since 0.9.0)
+
+With BD Armory, each round that strikes a part is told to this mod (by the explosions mod, which hears of it first),
+at the speed it came at that part (as it left the part before it, or its muzzle's speed if it struck in the moment it
+was fired; not as BD Armory's own reckoning left it after going through), and its hole is made where it struck (see
+Research, Bullets, for what this is taken from):
+
+* **Through the near wall, or not.** The skin is reckoned as aluminium as thick as the part's dry mass spread over its
+  skin would make it (an FL-T400's comes to 4.5 mm). A round goes through where it is faster than that wall's
+  ballistic limit, which is higher for a thicker wall and lower for a bigger round or one striking squarely; a dart
+  goes through more. A shell goes off on the skin: a ragged hole two or three calibres across, soot about it and its
+  fragments' pits.
+* **Across the inside.** In a tank the round is slowed by what the tank holds, by the drag law with the propellants'
+  own densities, where its path lies under the liquid's top (the way the craft is being pushed is down for the liquid;
+  falling freely, the liquid is taken as spread through the tank). A rifle round stops in a full FL-T400, a 12.7 or
+  20 mm round comes out much slowed, a 30 mm one hardly slowed. BD Armory's own round is slowed or stopped so
+  (setting "Rounds through tanks").
+* **The far wall.** What the round lost to the liquid in its last 0.4 m bulges the far wall (the liquid's ram): where
+  that would tear it wider than two calibres, it is torn open, its petals curled back and cracks running out from it.
+  A tear longer than the critical crack bursts the tank, at the pressure the ram gives it for a few thousandths of a
+  second: the cavity the round opens in the liquid squeezes the gas over it and stretches the walls. A 30 mm round
+  bursts a full FL-T400 but only tears one half full, whose gas takes the blow; the 120 mm dart bursts a full X200-32.
+  A round going out of a part makes a rougher hole than it made going in, its petals bent the way it went. Where it
+  came out under the liquid, the tank leaks there too: BD Armory's own leak, as it makes one where a round went in
+  (if its settings have tanks leak), as wide as the hole.
+* **Cut into the skin.** Where this mod draws the part's skin itself (any part that does not move: not an engine, a
+  wheel, a control surface or anything animated; a solid booster's case is cut), the hole is cut into it: the skin's
+  triangles about it cut finer (each along its longest side, so that none comes out thin), then along the hole's
+  outline and along the edges of the bare ring, scorch and soot about it, the metal about an entry dished in, a tear
+  bulged out, an exit's petals curled back; each torn edge as thick as the wall, and behind a small hole a dark
+  hollow, so that the sky is not seen through it. BD Armory's own picture of the hole there is put away. The holes
+  follow the skin as it is dented. They are cut on a thread of their own, never the game's: a hole appears a frame or
+  a few after its round struck. Up to 48 holes are cut into one part; more, and any on a part that moves, are drawn
+  as marks on its skin.
+* **Kept** in the save with the part, and mended by a kerbal's repair, the oldest first.
+
 ## Kept in the save (since 0.3.0)
 
 What a crash leaves is written into the game's own save (a scenario of the mod's, `Kept`), so that a quicksave
@@ -392,7 +432,10 @@ and a quickload, or leaving the flight and coming back to it, find the wreck as 
   ground is built over the first seconds of a scene);
 * **the torn skin of every part still there**: which panels are gone and which are burnt, where it was crushed
   and dented and how far, which panels are bent back and how, how far it has dug into the ground; done again on
-  loading once the part is near and its shape is cut, nothing thrown (what was thrown is gone).
+  loading once the part is near and its shape is cut, nothing thrown (what was thrown is gone);
+* **the rounds' holes** (since 0.9.0): each hole cut into a part's skin (where, which way the skin faced and the round
+  went, how big, what kind, how bulged, and the number its torn outline is drawn from, so that it is torn the same
+  again), cut again on loading.
 
 The loose pieces and bits are not kept: they go when the flight is left, as they go in time anyway. In the game
 (2026-10-19, the development build's own keep and lay-again, the game's save being the released mod's): two
@@ -406,6 +449,63 @@ again each pool alight has burnt what it would have burnt in the time gone by (0
 is out if that was all its fuel; the game's log says how long they were kept and how many pools burnt out meanwhile.
 Until then a pool left alight burned on afresh where it was, however long after. This has not yet been seen at work in
 the game: between two test flights only seconds pass.
+
+## Mending on EVA
+
+Asked for in [issue 1](https://github.com/IshiakiZ/ksp-fragmentation/issues/1) (Raptor22a): a part dented by a bump in a
+payload bay, or torn in the middle of a station, was so for good. Now an engineer outside with the game's EVA repair
+kits mends it, as the game has its own broken parts mended (a solar panel, a wheel, a parachute): a button on the part's
+menu for a kerbal on EVA within a few metres of it, saying what it takes before it is pressed.
+
+**What it takes** goes by how badly the part is hurt, from 0 to 1: the larger of the share of its skin gone over 60%,
+and how far it is pushed in (its deepest crush or dent) over half its size. A part only blackened, ground flat
+underneath or with a flap bent back counts as a little. More than 60% of its skin gone, and it is beyond mending: the
+button says so, and how much is gone. Otherwise four repair kits for the whole of it, rounded up, and an engineer with
+as many stars:
+
+| Hurt | Repair kits | Engineer's stars |
+| --- | --- | --- |
+| a small dent, a blackened panel, a flap bent back | 1 | 1 |
+| a tank torn open, a fifth of its skin gone | 2 | 2 |
+| a third of its skin gone | 3 | 3 |
+| up to 60% gone, or pushed in half its size | 4 | 4 |
+| more than 60% gone | beyond mending | |
+
+An engine, a cabin or a command part takes twice the kits (up to 8, two of a kerbal's stacks of four, where the game
+asks for 4 at most) and a star more. The stars are asked for only where the game counts kerbals' experience (a career,
+or where it is switched on), as the game's own repairs ask for them, with the game's own words; the Repair skill (an
+engineer's) is wanted anywhere, and the kits in the kerbal's own inventory: a kerbal's two slots come holding its
+parachute and its jetpack, so one of them is left behind to make room for a stack of up to four kits (eight, for an
+engine or a cabin badly torn, take both slots or two trips).
+
+**A share at a time.** A kerbal with fewer kits than it takes uses them all and mends that share of it (2 kits of 4:
+half of what was done to it), and the button then says what the rest takes, worked out afresh from what is left. The
+share is mended in every part of the damage at once: each crush and dent pushed back out by it, each flap bent back
+down, the plane the ground ground it away to let down, as much of the torn-off skin put back as that share of what is
+gone (a panel more rather than less), first the panels the crushes as they now are would leave on, then those with the
+most skin round them, so that a hole closes from its edges in; and about that share of the blackened panels cleaned.
+What the rest takes is never more than the kits still owed (the kits go by how hurt it is, not by steps), so mending a
+part in stacks of four costs no more kits than mending it at once.
+
+**Mended whole,** the part is as it was built: its own model drawn again, its own colliders back (kept from touching the
+rest of its craft, as the game keeps them), its mass as built, what holds it to its parent as stiff as before it was
+first softened, its leaks stopped. Mended in part, what is left of the damage is in the save as any torn skin is
+(above); mended whole, nothing is.
+
+The button is put on the part itself, not on a module of this mod's: nothing is added to the part's modules, and nothing
+of it goes into the save (the game saves only events marked to be kept). A setting, *Mending on EVA*, takes it away.
+
+**Tried** (2026-12-19, on Windows, the development build in a test game: a rover on the runway with an engineer and a
+pilot). An FL-T200 torn open (a quarter of its skin gone, ground flat 0.31 m underneath, crushed in 0.15 m, a dent)
+asked for 2 kits; with 1 a half of it came back (its skin from 75% to 88%, the flat from 0.31 to 0.16 m, the crush from
+0.15 to 0.08 m, its mass with them), and the button then asked for 1; kept and laid again as the save does, it was the
+same; the last kit mended it whole, with its own model, its two colliders and its mass as built. A Mk1 Crew Cabin blown
+open on one side (a fifth of its skin gone), its joint softened as a crash softens it (to 0.39 of its stiffness), asked
+for 3 kits and 3 stars; 2 kits mended two thirds of it, and its joint came back as stiff as it was (what was left of its
+hurt no longer softens it); the last kit mended it whole. A tank with all its skin gone said it was beyond mending and
+kept the kits; a pilot with four kits was told that only kerbals with the Repair skill can mend; too few stars (asked
+for as in a career) or no kits, the game's own words for each. Filmed and looked at with the motion tool: no flicker,
+flash or jitter, the mend itself a change at once, as the game's own repairs are.
 
 ## With Volumetric Explosions
 

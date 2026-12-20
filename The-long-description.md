@@ -48,6 +48,10 @@ pieces and dust of this one are not drawn at all.
   from any mod). A blow crushes the end that hit and folds the rest; dragged along the ground, the underside is
   torn away panel by panel and the top kept; a tank torn right round comes apart; a part that has lost the skin
   where it is joined to the next comes away from it.
+* **Along its joins** (0.9.0): a round part's skin is laid out in the bays between its rings and the seams down its
+  length, its ends in petals; a fin's or wing's between its ribs and spars. Its panels never cross a join, and a
+  piece tears along the joins round it before it tears across one: a tank comes apart in curved panels with
+  straight edges and its domes whole, as welded tanks do, not in jagged leaves.
 * **A wreck digs in.** On soil it ploughs, deeper as it goes; torn open, it scoops up the earth and holds in it,
   and leaves a shallow scar with low broken lips, clods and crumbs of earth beside it. On paving it scrapes; an
   engine torn loose throws sparks, sheds its bell and its fittings and is worn to pieces as it goes. A wreck does
@@ -60,6 +64,10 @@ pieces and dust of this one are not drawn at all.
   out of torn tanks, engines' bells and pumps whole; shreds, rivets, foil, clods and slabs of turf. Solid, thrown by blasts, at rest
   they cost nothing.
 * **In orbit too**: a craft that clips another tears at what it hits; a holed tank leaks and goes up.
+* **Mended on EVA**: an engineer outside with the game's EVA repair kits, within a few metres of a torn, crushed or
+  dented part, mends it from the part's menu, which says what it takes: more kits the worse it is, and in a career an
+  engineer of as many stars; fewer kits than that mend a share of it; past 60% of its skin gone it is beyond mending
+  ([How it works](How-it-works#mending-on-eva)).
 
 ## Install
 
@@ -89,6 +97,8 @@ is the crash as it was before them.
 | Fuel on the ground | on | (0.3.0) fuel run out of a split tank lies on the ground under it as a dark stain, spreading as more comes (on paving wider, on soil soaking in), and burns there as a pool if it is alight; off: none |
 | Wrecks moving further off | on | (0.4.0) off: a wreck on the ground goes on rails at 350 m from the craft flown, as the game has it |
 | Cabins break up too | on | (0.5.0) a cockpit or pod as strong as a capsule of its weight, going to pieces with its crew when crushed in, torn open or burst by its own propellant; off: as before, a cabin holds and its crew live for as long as any of it is left |
+| Parts destroyed by weapons and heat | on | (0.9.0) a part a BD Armory shell or missile destroys, or one that overheats, bursts from pressure or takes too many g, goes into its own torn panels and frames as a crashed part does, flung as hard as it went (a warhead's hardest, heat's gently); off: Volumetric Explosions' own few torn patches, as before. Needs the Volumetric Explosions in this mod's download |
+| Mending on EVA | on | an engineer outside with EVA repair kits mends a torn part from its menu, which says what it takes ([How it works](How-it-works#mending-on-eva)); off: torn parts stay torn |
 | Sounds | on | the crash heard: grinding, ploughing, the crunch of each blow, metal tearing |
 | How loud *Advanced* | 1 | the crash's sounds against the game's own volume for craft, 0 to 2: past 1 the quiet ones gain most (none is louder than the game lets a sound be) |
 

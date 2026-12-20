@@ -410,6 +410,67 @@ and lays nothing there). A real tank would usually leak for longer than this mod
 most 28 m across; alight, the pool burns at 0.055 kg a square metre a second, its flame Heskestad's height, its smoke
 going up as a big fire's does.
 
+### Bullets (2026-12-18)
+
+The owner's picture: a shuttle on the runway, a round strikes it, goes through if it is big enough, tears the metal as
+it goes, and a round through a fuel tank sets it off. What is known:
+
+* A round through a thin ductile plate pushes the metal ahead of it into **petals** at the far side: the hole is
+  stretched open, cracks run out from it, and the pieces between them are bent the way the round went, up to a
+  right angle, thinning towards their tips; going in, the hole is cleaner, about the round's size
+  ([arXiv 1205.1428](https://arxiv.org/pdf/1205.1428),
+  [Defence Science Journal](https://publications.drdo.gov.in/ojs/index.php/dsj/article/download/1953/991)).
+  Paint is knocked off in a ring about the hole.
+* A round in **water** is unstable: it turns over and slows within a few of its lengths, and rifle rounds stop
+  within about a metre (firings into water: [DTIC AD0713445](https://apps.dtic.mil/sti/pdfs/AD0713445.pdf); a
+  television test fired rifles into a pool, and the rounds broke up within a metre or so). Its drag is the
+  liquid's density times its face times its speed squared: v = v₀ e^(−x/λ), λ = 2m/(ρ C<sub>d</sub> A), with
+  C<sub>d</sub> about 1 once it tumbles. A 7.62 mm ball round in kerosene and oxygen: λ ≈ 0.45 m. Liquid hydrogen,
+  a fourteenth as dense, lets a round go fourteen times as far.
+* What the round loses goes into the liquid as **hydrodynamic ram**: a shock as it strikes, then the drag's
+  pressure, then the cavity behind it opening and closing, then its exit; the walls bulge, and the exit wall is torn
+  far bigger than the entry, a big round's often catastrophically, a small calibre's hardly
+  ([UC3M, AIAA 2012](https://e-archivo.uc3m.es/bitstream/10016/17013/1/numerical_AIAA_2012_ps.pdf),
+  [DTIC ADA031996](https://apps.dtic.mil/sti/pdfs/ADA031996.pdf)). It is one of the main ways aircraft wing
+  tanks are lost to gunfire.
+* **Does a hit set a tank off?** A plain round seldom does: a rocket's tank holds one propellant with no air in it,
+  and a hole in it is mostly a leak. An incendiary round's fragments light fuel vapour above the liquid (JP-4 more
+  readily than JP-8: [NIST](https://www.nist.gov/document/chapter-2pdf),
+  [DTIC AD0855087](https://apps.dtic.mil/sti/pdfs/AD0855087.pdf)). In liquid oxygen, punctures light titanium, not
+  aluminium ([NASA 1977](https://ntrs.nasa.gov/api/citations/19770018296/downloads/19770018296.pdf)). Hydrogen
+  lights at 0.017 mJ, a spark's worth ([Ulster, 2024](https://pure.ulster.ac.uk/ws/files/212182756/1-s2.0-S0360319924026016-main.pdf)).
+  The big blast needs the fuel and oxidiser mixed in quantity, and even then only part of it takes part (see
+  Propellant).
+* **When a holed tank bursts**: a crack in a pressurised shell grows on its own once it is longer than the critical
+  length, a_c = (K<sub>IC</sub>/σ)²/π, σ the hoop stress Δp R/t (bulging near the crack makes it shorter:
+  [Folias](https://www.math.utah.edu/~folias/1990/Folias1999a.pdf)); a shorter one only leaks ("leak before
+  break"). An FL-T400's 4.7 mm of aluminium at 2.5 bar: σ ≈ 33 MPa, a_c ≈ 26 cm.
+
+**→** Fragmentation draws each of BD Armory's rounds' holes (0.9.0, Holes): a clean hole going in with bare metal
+round it (soot, for an incendiary round; a ragged blast hole and its fragments' pits, for a shell), and going out a
+rougher one, its petals bent out the way the round went. What a tank holds slows or stops the round, by the drag law
+with the propellants' real densities, and BD Armory's round is slowed or stopped so (BD Armory reckons only the skin;
+setting "Rounds through tanks"). The ram is reckoned from what the round loses in the last 0.4 m before the far wall,
+a quarter of it bulging that wall: where that would tear it wider than the round turned over in the liquid is long
+(two calibres), it is torn open, its petals curled back and cracks running out; a tear as long as the critical crack
+bursts the tank (the part goes, as a weapon's kill), the crack's length taken at the ram's peak pressure where that
+is more than the tank's own. That peak is this mod's own reckoning, one pressure through the tank: the cavity the
+round opens in the liquid as it slows (a quarter of what it loses there) squeezes the gas over the liquid and
+stretches the walls, p₀V<sub>gas</sub> ln(p/p₀) + C(p² − p₀²)/2 = E, C = 2VR/(tE<sub>al</sub>) the walls' give. A
+full FL-T400's tenth of gas holds a 30 mm round's blow to about 5 bar over the air; half full, to about 3. (A partly
+filled tank's ram is studied by [Artero-Guerrero et al.,
+2014](https://e-archivo.uc3m.es/bitstream/10016/23114/1/on_artero_cs_2014.pdf).) With BD Armory's own rounds: rifle
+rounds stop in a full FL-T400 (its 7.62 mm round reaches the far wall at about 100 m/s, too slow to go through it);
+its 12.7 mm incendiary round comes out at about 240 m/s through an ordinary exit hole and its 20 mm one torn out at
+about 300; its 30 mm round tears the far wall 9 cm across and bursts the tank (half full, it only tears it); its 120
+mm tank gun's dart bursts a full X200-32 and tears through a full S3-14400 (13 mm of skin by its mass), which stops
+every smaller round. Whether a hit lights a tank is left to BD Armory (its chances by the round's kind); its own
+fires already light a solid booster (its engine started below two thirds of its propellant, the booster set off below
+15%), and in the 12.7 mm bullet-impact test (MIL-STD-2105, STANAG 4241) composite motors mostly burn or deflagrate,
+so nothing more is added for them. The holes are cut into the part's own skin where this mod draws it (Hull): the
+skin made finer about each hole, cut along its outline, the metal about it dished in or bulged out, an exit's petals
+curled back.
+
 ## The numbers the mod uses
 
 | Rule | Value as installed | From |
@@ -447,9 +508,21 @@ going up as a big fire's does.
 | Pieces at once | 150 (setting), the oldest and those lying still going first | Space Engineers (100 loose objects, oldest first) |
 | Pieces lying still | out of the physics after 1.5 s still | Teardown |
 | When frames are slow | fewer pieces, down to a third at 15 frames a second | Space Engineers |
+| A round through a skin | the skin half the part's dry mass spread over it, as aluminium (an FL-T400's 4.7 mm); through it above 120 m/s × (thickness / 2 mm)^0.7 × (7.62 mm / calibre)^0.5, a slant as 1/cos as thick, a dart at 0.6 of it | ballistic limits of 7.62 mm ball rounds against aluminium, 100-150 m/s through 2 mm |
+| A round's holes | going in, its size (longer by 1/cos at a slant), bare metal to 1.35-1.8 times as wide; going out, 1.15 times (longer the more the liquid slowed it: it tumbles), 4-7 petals bent out 55-95°; a shell's, 2.5 times its size with soot to 3 times that and its fragments' pits | petalling papers (Bullets) |
+| A round in a tank | e^(−path / λ), λ = 2m / (ρ C<sub>d</sub> A), C<sub>d</sub> 0.9 (a dart 0.5); the propellants at their real densities (kerosene 810, oxygen 1141, hydrazine 1004, hydrogen 71 kg/m³), as full as their real volume over the tank's room (a full KSP tank is nine tenths full), the liquid lying as the craft is pushed | the drag law; firings into water |
+| The ram | a quarter of the energy lost in the last 0.4 m before the far wall bulges it, out to r, r² = E / (π t σ<sub>y</sub> ε), σ<sub>y</sub> 300 MPa, ε 0.2; torn open past 1.5 times the round's radius | hydrodynamic ram tests (Bullets) |
+| A tank burst by a round | a tear as long as (K<sub>IC</sub> / σ)² / π, σ = Δp R / t, K<sub>IC</sub> 30 MPa√m; Δp the more of the tank's own (2.5 bar with oxidiser, 1.5 fuel alone, 15 monopropellant: a blowdown tank) and the ram's peak over the air, p₀ V<sub>gas</sub> ln(p/p₀) + C (p² − p₀²) / 2 = a quarter of what the round lost in the liquid, C = 2 V R / (t E), E 70 GPa | Folias; leak before break; this mod's own reckoning of the ram's cavity |
 
 ## Not taken, or not yet
 
+* **A holed tank's leak** (0.9.0): BD Armory makes its own leak at a round's way in, where its setting has tanks
+  leak, and this mod one of BD Armory's at the way out where that is under the liquid; both are BD Armory's leaks, at
+  its own rate for the hole's width, not jets reckoned from the tank's pressure (a 2.5 bar tank holed under its liquid
+  would jet its propellant out at about 22 m/s). A round that starts fires turns the leaks then on the tank into BD
+  Armory's fire, nine times in ten. A ram's tear does not yet tear the part's skin into panels (Hull): it is drawn as
+  a tear. The ram's pressure is reckoned as one pressure through the tank; its shock and the pressure next
+  to the round, which load the walls under the liquid far harder for a moment, are reckoned only in the tear.
 * **Merging settled rubble** into fewer pieces (Red Faction): not done; pieces lying still cost nothing in the
   physics, but are each still drawn.
 * **Soft bodies** (BeamNG): too dear, and the game's parts are rigid. A torn part's skin is bent as it is drawn
